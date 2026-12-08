@@ -1,9 +1,11 @@
 export default {
+  preset: 'ts-jest/presets/default-esm',
+  extensionsToTreatAsEsm: ['.ts'],
   transform: {
     '^.+\\.(t|j)sx?$': [
       'ts-jest',
       {
-        useESM: false,
+        useESM: true,
         tsconfig: 'tsconfig.json',
         diagnostics: { ignoreCodes: ['TS151002', 'TS1343'] },
       },
@@ -11,6 +13,7 @@ export default {
   },
   testRegex: '(/__tests__/.*|(\\.|/)(test|spec))\\.tsx?$',
   testPathIgnorePatterns: ['/node_modules/', '/lib/', '/jest_output/'],
+  modulePathIgnorePatterns: ['/lib/'],
   moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'node'],
   collectCoverage: true,
   reporters: [

@@ -1,4 +1,6 @@
 import * as fs from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { OpenAPIObject } from 'openapi3-ts/oas31';
 import {
   FormGenerator,
@@ -31,7 +33,11 @@ async function getOpenApiDocumentAsync(options: IGeneratorOptions): Promise<Open
     const response = await Axios.get(options.openApiJsonUrl, options.axiosConfig);
     apiDoc = response.data as OpenAPIObject;
   } else if (options.openApiJsonFileName) {
-    const response = fs.readFileSync(`${__dirname}/${options.openApiJsonFileName}`);
+    const moduleDirectory = dirname(fileURLToPath(import.meta.url));
+    const moduleRelativePath = resolve(moduleDirectory, options.openApiJsonFileName);
+    const workingDirectoryRelativePath = resolve(process.cwd(), options.openApiJsonFileName);
+    const fileName = fs.existsSync(moduleRelativePath) ? moduleRelativePath : workingDirectoryRelativePath;
+    const response = fs.readFileSync(fileName);
     apiDoc = JSON.parse(response.toString()) as OpenAPIObject;
   } else {
     throw new Error(

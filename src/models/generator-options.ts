@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { resolve, } from 'node:path';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { ILogger } from './logger.ts';
 import { IEntity } from './entity.ts';
 import { IReferenceProperty } from './reference-property.ts';
@@ -46,7 +47,8 @@ export function defaultFilter(
 }
 
 export function setGeneratorOptionDefaults(options: IGeneratorOptions): IGeneratorOptions {
-  const templateFolder = resolve(`${__dirname}/..`, 'templates');
+  const moduleDirectory = dirname(fileURLToPath(import.meta.url));
+  const templateFolder = resolve(moduleDirectory, '..', 'templates');
   options.typeFilterCallBack = options.typeFilterCallBack ?? defaultFilter;
   options.valuePropertyTypeFilterCallBack = options.valuePropertyTypeFilterCallBack ?? defaultFilter;
   options.referencePropertyTypeFilterCallBack = options.referencePropertyTypeFilterCallBack ?? defaultFilter;
