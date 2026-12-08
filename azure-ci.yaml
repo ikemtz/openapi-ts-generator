@@ -1,5 +1,6 @@
 name: 10.$(DayOfYear)$(Rev:.rr)
 pool:
+  vmImage: ubuntu-latest
   demands: npm
 
 steps:
