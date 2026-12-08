@@ -5,11 +5,13 @@ import { rules } from 'eslint-config-prettier';
 
 export default defineConfig([
   js.configs.recommended,
-  tseslint.configs.recommended,
-  tseslint.configs.recommendedTypeChecked,
-  tseslint.configs.strictTypeChecked,
   {
     files: ['**/*.{ts,tsx}'],
+    extends: [
+      tseslint.configs.recommended,
+      tseslint.configs.recommendedTypeChecked,
+      tseslint.configs.strictTypeChecked,
+    ],
     languageOptions: {
       parser: tseslint.parser,
       parserOptions: {
