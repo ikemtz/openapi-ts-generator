@@ -2,29 +2,28 @@
   "name": "openapi-ts-generator",
   "version": "0.0.0",
   "description": "Based on swagger-ts-generator, this is a type script model generator specifically for services with OpenApi spec documentation.",
-  "main": "index.js",
+  "main": "./index.js",
+  "type": "module",
   "types": "index.d.ts",
   "exports": {
     ".": {
-      "import": "./index.js",
-      "require": "./index.js",
-      "types": "./index.d.ts"
+      "types": "./index.d.ts",
+      "import": "./index.js"
     },
     "./enums": {
-      "import": "./enums/index.js",
-      "require": "./enums/index.js",
-      "types": "./enums/index.d.ts"
+      "types": "./enums/index.d.ts",
+      "import": "./enums/index.js"
     }
   },
   "scripts": {
-    "build": "tsc && cp -rfv ./src/templates ./lib",
+    "build": "tsc && node ./scripts/copy-templates.mjs",
     "format": "prettier --write \"src/**/*.ts\"",
     "lint-json": "eslint --output-file ./eslint-report.json --format json",
     "lint-html": "eslint --output-file ./eslint-report.html --format html",
     "link": "npm run build && cd lib && npm link && cd ..",
-    "test": "npm run build && jest --collect-coverage",
-    "prep:lib": "rm -rv ./lib/*.spec.* && rm -rv ./lib/**/*.spec.* && cp -v ./package.json ./lib/ && cp -v ./LICENSE ./lib/ && cp -v ./README.md ./lib/",
-    "debug": "npm run build && node --inspect-brk ./lib/app.js"
+    "test": "npm run build && node --experimental-vm-modules node_modules/jest/bin/jest.js --collect-coverage --runInBand",
+    "prep:lib": "node ./scripts/prep-lib.mjs",
+    "debug": "npm run build && node --inspect-brk ./lib/index.js"
   },
   "author": {
     "name": "Isaac Martinez <@ikemtz>"
@@ -53,7 +52,7 @@
     "@eslint/js": "^9.39.2",
     "@jest/globals": "^30.2.0",
     "@types/jest": "^30.0.0",
-    "@types/lodash": "^4.17.23",
+    "@types/lodash-es": "^4.17.12",
     "@types/node": "^22.19.7",
     "@types/pluralize": "^0.0.33",
     "@typescript-eslint/eslint-plugin": "^8.55.0",
@@ -76,7 +75,7 @@
   "dependencies": {
     "axios": "^1.13.5",
     "handlebars": ">=4.x",
-    "lodash": "^4.17.23",
+    "lodash-es": "^4.18.1",
     "pluralize": ">=8.x"
   },
   "peerDependencies": {

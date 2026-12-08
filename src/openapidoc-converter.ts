@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/restrict-template-expressions */
 /* eslint-disable @typescript-eslint/no-unnecessary-condition */
 import pluralize from 'pluralize';
-import lodash from 'lodash';
+import * as lodash from 'lodash-es';
 import { OpenAPIObject, ReferenceObject, SchemaObject } from 'openapi3-ts/oas31';
 
 import { defaultFilter, IGeneratorOptions } from './models/generator-options.ts';
