@@ -8,6 +8,7 @@
     "schemas": {
       "StringArrayTestObject": {
         "type": "object",
+        "required": ["regionCodes"],
         "properties": {
           "typeCodes": {
             "type": "array",
@@ -15,6 +16,21 @@
               "type": "string"
             },
             "nullable": true
+          },
+          "tags": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "regionCodes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": {
+              "type": "string"
+            }
           }
         }
       }

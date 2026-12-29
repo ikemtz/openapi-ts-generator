@@ -199,7 +199,9 @@ export class OpenApiDocConverter {
       uri: false,
       isArray: true,
       snakeCaseName: lodash.snakeCase(propertyName).toUpperCase(),
-      hasMultipleValidators: false,
+      minItems: schemaWrapperInfo.propertySchemaObject.minItems,
+      maxItems: schemaWrapperInfo.propertySchemaObject.maxItems,
+      hasMultipleValidators: validatorCount > 1,
       hasValidators: validatorCount > 0,
     };
   }

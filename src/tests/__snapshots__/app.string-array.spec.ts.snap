@@ -58,6 +58,8 @@ import { FormControl, FormArray, FormGroup } from '@angular/forms'; //NOSONAR
 
 export interface IStringArrayTestObjectForm {
     typeCodes: FormArray<FormControl<string>>;
+    tags: FormArray<FormControl<string>>;
+    regionCodes: FormArray<FormControl<string>>;
 }
 "
 `;
@@ -78,6 +80,8 @@ import { IStringArrayTestObjectForm } from './string-array-test-object.form';
 export function StringArrayTestObjectFormGroupFac(): FormGroup<IStringArrayTestObjectForm> {
   return new FormGroup<IStringArrayTestObjectForm>({
     typeCodes: new FormArray<FormControl<string>>([]),
+    tags: new FormArray<FormControl<string>>([], { validators: Validators.minLength(1) }),
+    regionCodes: new FormArray<FormControl<string>>([], { validators: Validators.compose([Validators.required, Validators.minLength(1), Validators.maxLength(3)]) }),
   });
 }
 "
@@ -94,6 +98,8 @@ exports[`File Based - Full Integration Tests String Array Test should generate f
 /* eslint-disable-next-line @typescript-eslint/no-empty-interface */
 export interface IStringArrayTestObject {
   typeCodes?: string[] | null;
+  tags?: string[] | null;
+  regionCodes?: string[];
 }
 "
 `;
@@ -109,6 +115,8 @@ exports[`File Based - Full Integration Tests String Array Test should generate f
 /* eslint-disable */
 export enum StringArrayTestObjectProperties {
   TYPE_CODES = 'typeCodes',
+  TAGS = 'tags',
+  REGION_CODES = 'regionCodes',
 }
 "
 `;
@@ -128,6 +136,8 @@ import { IStringArrayTestObject } from './string-array-test-object.model';
 export function createTestStringArrayTestObject() : IStringArrayTestObject {
     return { 
       [StringArrayTestObjectProperties.TYPE_CODES]: [],
+      [StringArrayTestObjectProperties.TAGS]: [],
+      [StringArrayTestObjectProperties.REGION_CODES]: [],
     };
 }
 "
