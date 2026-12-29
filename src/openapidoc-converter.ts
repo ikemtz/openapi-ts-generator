@@ -130,7 +130,7 @@ export class OpenApiDocConverter {
 
   public convertArray(parentTypeName: string, propertyName: string, schemaWrapperInfo: SchemaWrapperInfo): void {
     const arraySchemaObject = schemaWrapperInfo.propertySchemaObject.items as SchemaObject;
-    if (arraySchemaObject.type) {
+    if (arraySchemaObject.type || !arraySchemaObject.$ref) {
       schemaWrapperInfo.valueProperties.push(this.convertArrayObjectToValuePropertyType(parentTypeName, propertyName, schemaWrapperInfo));
     } else {
       schemaWrapperInfo.propertyReferenceObject = schemaWrapperInfo.propertySchemaObject.items as ReferenceObject;
@@ -199,7 +199,9 @@ export class OpenApiDocConverter {
       uri: false,
       isArray: true,
       snakeCaseName: lodash.snakeCase(propertyName).toUpperCase(),
-      hasMultipleValidators: false,
+      minItems: schemaWrapperInfo.propertySchemaObject.minItems,
+      maxItems: schemaWrapperInfo.propertySchemaObject.maxItems,
+      hasMultipleValidators: validatorCount > 1,
       hasValidators: validatorCount > 0,
     };
   }
@@ -335,8 +337,7 @@ export class OpenApiDocConverter {
 
   public getPropertyTypeScriptType(schemaWrapperInfo: SchemaWrapperInfo): string {
     if (schemaWrapperInfo.propertySchemaObject.type === 'array' && schemaWrapperInfo.propertySchemaObject.items) {
-      const type = (schemaWrapperInfo.propertySchemaObject.items as SchemaObject).type;
-      return type === 'integer' ? 'number' : (type as string);
+      return this.getItemsTypeScriptType(schemaWrapperInfo.propertySchemaObject.items as SchemaObject);
     } else if (schemaWrapperInfo.propertySchemaObject.type === 'integer' && schemaWrapperInfo.propertySchemaObject.enum) {
       return 'string | number';
     } else if (schemaWrapperInfo.propertySchemaObject.type === 'integer') {
@@ -345,6 +346,13 @@ export class OpenApiDocConverter {
       return 'Date';
     }
     return (schemaWrapperInfo.propertySchemaObject.type as string) ?? 'string';
+  }
+
+  private getItemsTypeScriptType(items?: SchemaObject): string {
+    if (items?.type === 'array') {
+      return `${this.getItemsTypeScriptType(items.items as SchemaObject)}[]`;
+    }
+    return items?.type === 'integer' ? 'number' : ((items?.type as string) ?? 'unknown');
   }
 
   public parseRef(schemaWrapperInfo: SchemaWrapperInfo): string {
